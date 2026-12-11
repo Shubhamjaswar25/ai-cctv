@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
-import { desc, eq } from "drizzle-orm";
+import { desc, eq, sql } from "drizzle-orm";
 import { db } from "@/db";
 import { leads } from "@/db/schema";
 import {
@@ -168,6 +168,38 @@ export async function POST(request: Request) {
   const submittedAt = new Date();
   let insertedId: number;
   try {
+    await db.execute(sql`
+      CREATE TABLE IF NOT EXISTS "leads" (
+        "id" serial PRIMARY KEY NOT NULL,
+        "full_name" varchar(120) NOT NULL,
+        "work_email" varchar(255) NOT NULL,
+        "country_code" varchar(12) DEFAULT '+91' NOT NULL,
+        "phone" varchar(32) NOT NULL,
+        "company_name" varchar(160) NOT NULL,
+        "camera_count" varchar(40) NOT NULL,
+        "use_case" varchar(120) NOT NULL,
+        "utm_source" varchar(120),
+        "utm_medium" varchar(120),
+        "utm_campaign" varchar(160),
+        "utm_term" varchar(160),
+        "utm_content" varchar(160),
+        "gclid" varchar(180),
+        "fbclid" varchar(180),
+        "landing_url" text,
+        "referrer" text,
+        "ip_hash" varchar(64),
+        "user_agent" text,
+        "email_status" varchar(24) DEFAULT 'pending' NOT NULL,
+        "resend_message_id" varchar(120),
+        "email_error" text,
+        "status" varchar(32) DEFAULT 'new' NOT NULL,
+        "created_at" timestamp with time zone DEFAULT now() NOT NULL
+      );
+    `);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "leads_created_at_idx" ON "leads" ("created_at");`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "leads_ip_hash_created_idx" ON "leads" ("ip_hash", "created_at");`);
+    await db.execute(sql`CREATE INDEX IF NOT EXISTS "leads_email_idx" ON "leads" ("work_email");`);
+
     const [inserted] = await db
       .insert(leads)
       .values({
