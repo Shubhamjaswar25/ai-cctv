@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { getDb } from "@/db";
+import { db } from "@/db";
 import { leads } from "@/db/schema";
 import { and, count, eq, gte } from "drizzle-orm";
 
@@ -57,7 +57,7 @@ export async function checkLeadRateLimit(ipHash: string): Promise<RateLimitResul
   // Also verify against PostgreSQL so limits hold across restarts / multiple workers
   try {
     const cutoffDate = new Date(windowStart);
-    const rows = await getDb()
+    const rows = await db
       .select({ total: count() })
       .from(leads)
       .where(and(eq(leads.ipHash, ipHash), gte(leads.createdAt, cutoffDate)));

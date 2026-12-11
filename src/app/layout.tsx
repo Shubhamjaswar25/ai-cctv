@@ -46,7 +46,7 @@ export const metadata: Metadata = {
     siteName: "CleanSphere Innovations Pvt. Ltd.",
     images: [
       {
-        url: "/images/cctv-campus-plaza.jpg",
+        url: "/media/cctv-campus-plaza.jpg",
         width: 1280,
         height: 720,
         alt: "CleanSphere Innovations AI CCTV Analytics",

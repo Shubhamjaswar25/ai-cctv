@@ -2,7 +2,7 @@ import crypto from "node:crypto";
 import { NextResponse } from "next/server";
 import { Resend } from "resend";
 import { desc, eq } from "drizzle-orm";
-import { getDb } from "@/db";
+import { db } from "@/db";
 import { leads } from "@/db/schema";
 import {
   formatLeadReference,
@@ -42,7 +42,7 @@ export async function GET(request: Request) {
   }
 
   try {
-    const recentLeads = await getDb()
+    const recentLeads = await db
       .select({
         id: leads.id,
         fullName: leads.fullName,
@@ -168,7 +168,7 @@ export async function POST(request: Request) {
   const submittedAt = new Date();
   let insertedId: number;
   try {
-    const [inserted] = await getDb()
+    const [inserted] = await db
       .insert(leads)
       .values({
         fullName: data.fullName,
@@ -295,7 +295,7 @@ export async function POST(request: Request) {
 
   // Record truthful email delivery outcome on the persisted DB lead
   try {
-    await getDb()
+    await db
       .update(leads)
       .set({
         emailStatus: emailDelivered ? "sent" : apiKey ? "failed" : "skipped",

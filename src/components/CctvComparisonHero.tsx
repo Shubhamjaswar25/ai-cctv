@@ -72,7 +72,7 @@ const SCENARIOS: CctvScenario[] = [
     useCaseValue: "Anti-Littering & Cleanliness (TOMS)",
     cameraTag: "CAM-04 • TECH PARK PLAZA",
     streamSpec: "1080P • RTSP • 25 FPS",
-    imageSrc: "/images/cctv-campus-plaza.jpg",
+    imageSrc: "/media/cctv-campus-plaza.jpg",
     imageAlt:
       "Corporate campus courtyard IP camera feed showing litter discarded beside a stainless steel waste bin",
     defaultSplit: 45,
@@ -141,7 +141,7 @@ const SCENARIOS: CctvScenario[] = [
     useCaseValue: "Perimeter & Intrusion Security",
     cameraTag: "CAM-09 • GATE B PERIMETER",
     streamSpec: "4MP • ONVIF • NIGHT",
-    imageSrc: "/images/cctv-perimeter-gate.jpg",
+    imageSrc: "/media/cctv-perimeter-gate.jpg",
     imageAlt:
       "Evening industrial facility perimeter IP camera feed showing a person crossing a yellow restricted boundary near the fence",
     defaultSplit: 37,
@@ -187,7 +187,7 @@ const SCENARIOS: CctvScenario[] = [
     useCaseValue: "Workplace Safety & Compliance",
     cameraTag: "CAM-12 • WAREHOUSE AISLE 3",
     streamSpec: "1080P • RTSP • 30 FPS",
-    imageSrc: "/images/cctv-factory-floor.jpg",
+    imageSrc: "/media/cctv-factory-floor.jpg",
     imageAlt:
       "Industrial warehouse floor IP camera feed highlighting one compliant worker wearing a hard hat and one worker without a hard hat",
     defaultSplit: 39,
